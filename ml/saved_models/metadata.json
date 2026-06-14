@@ -1,0 +1,66 @@
+{
+  "feature_cols": [
+    "BPM",
+    "Heart Raw",
+    "Acc Mag (g)",
+    "Idle Sec",
+    "SDNN (ms)",
+    "RMSSD (ms)",
+    "pNN50 (%)",
+    "LF/HF Ratio",
+    "Gyro Mag (deg/s)",
+    "Jerk (g/s)",
+    "Spectral Entropy",
+    "Dom Freq (Hz)",
+    "AccMag Std",
+    "HR-Accel Corr",
+    "Arousal Index",
+    "PPG SQI"
+  ],
+  "class_names": [
+    "PROCRASTINATED",
+    "RELAXED",
+    "STRESSED"
+  ],
+  "test_accuracy_results": {
+    "XGBoost": 0.992,
+    "LightGBM": 0.9915555555555555,
+    "CatBoost": 0.992,
+    "MLP_NN": 0.9893333333333333,
+    "VotingEnsemble": 0.9924444444444445
+  },
+  "classification_report": {
+    "PROCRASTINATED": {
+      "precision": 0.9877112135176651,
+      "recall": 0.9907550077041603,
+      "f1-score": 0.9892307692307692,
+      "support": 649.0
+    },
+    "RELAXED": {
+      "precision": 0.9902794653705954,
+      "recall": 0.9939024390243902,
+      "f1-score": 0.9920876445526476,
+      "support": 820.0
+    },
+    "STRESSED": {
+      "precision": 0.9987113402061856,
+      "recall": 0.9923175416133163,
+      "f1-score": 0.9955041746949261,
+      "support": 781.0
+    },
+    "accuracy": 0.9924444444444445,
+    "macro avg": {
+      "precision": 0.9922340063648153,
+      "recall": 0.9923249961139556,
+      "f1-score": 0.9922741961594476,
+      "support": 2250.0
+    },
+    "weighted avg": {
+      "precision": 0.992465464834615,
+      "recall": 0.9924444444444445,
+      "f1-score": 0.9924495103114124,
+      "support": 2250.0
+    }
+  },
+  "notes": "Models trained with Optuna tuning and uncertainty calibration."
+}

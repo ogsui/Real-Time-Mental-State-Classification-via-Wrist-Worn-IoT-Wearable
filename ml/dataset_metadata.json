@@ -1,0 +1,36 @@
+{
+  "total_samples": 12000,
+  "class_distribution": {
+    "STRESSED": 4242,
+    "RELAXED": 4121,
+    "PROCRASTINATED": 3637
+  },
+  "mixed_samples": 1800,
+  "n_simulated_subjects": 50,
+  "window_seconds": 5,
+  "feature_cols": [
+    "BPM",
+    "Heart Raw",
+    "Acc Mag (g)",
+    "Idle Sec",
+    "SDNN (ms)",
+    "RMSSD (ms)",
+    "pNN50 (%)",
+    "LF/HF Ratio",
+    "Gyro Mag (deg/s)",
+    "Jerk (g/s)",
+    "Spectral Entropy",
+    "Dom Freq (Hz)",
+    "AccMag Std",
+    "HR-Accel Corr",
+    "Arousal Index",
+    "PPG SQI"
+  ],
+  "notes": [
+    "Dataset includes realistic human variation across 50 simulated subjects",
+    "15% of samples are mixed/ambiguous states (blended class boundaries)",
+    "2% of samples have sensor artifacts/dropouts",
+    "5-second windows used for HRV features (more realistic)",
+    "Expect 65-80% accuracy on real data due to inherent ambiguity"
+  ]
+}

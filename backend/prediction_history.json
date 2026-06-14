@@ -1,0 +1,623 @@
+[
+  {
+    "prediction": "PROCRASTINATED",
+    "confidence": 0.9991272556697417,
+    "probabilities": {
+      "PROCRASTINATED": 0.9991272556697417,
+      "RELAXED": 0.0004418894160492839,
+      "STRESSED": 0.00043085491420889646
+    },
+    "model_votes": {
+      "XGBoost": "PROCRASTINATED",
+      "LightGBM": "PROCRASTINATED",
+      "CatBoost": "PROCRASTINATED",
+      "VotingEnsemble": "PROCRASTINATED",
+      "StackingEnsemble": "PROCRASTINATED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.9977120439082059,
+      "RELAXED": 0.00024559169417757005,
+      "STRESSED": 0.0020423868172672567
+    },
+    "timestamp": "2026-04-11T11:13:54.741674",
+    "recommendation": "Procrastination state detected. Break tasks into smaller steps. Start with 5 minutes."
+  },
+  {
+    "prediction": "RELAXED",
+    "confidence": 0.9870402329974949,
+    "probabilities": {
+      "PROCRASTINATED": 0.010291477983744269,
+      "RELAXED": 0.9870402329974949,
+      "STRESSED": 0.0026682890187608335
+    },
+    "model_votes": {
+      "XGBoost": "RELAXED",
+      "LightGBM": "RELAXED",
+      "CatBoost": "RELAXED",
+      "VotingEnsemble": "RELAXED",
+      "StackingEnsemble": "RELAXED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.20359514523672492,
+      "RELAXED": 0.779948563220553,
+      "STRESSED": 0.01645628440743307
+    },
+    "timestamp": "2026-04-11T14:42:56.032524",
+    "recommendation": "Great state! Maintain this calm focus. Consider deep work tasks."
+  },
+  {
+    "prediction": "STRESSED",
+    "confidence": 0.9989106329956958,
+    "probabilities": {
+      "PROCRASTINATED": 0.00045518709657446356,
+      "RELAXED": 0.0006341799077295871,
+      "STRESSED": 0.9989106329956958
+    },
+    "model_votes": {
+      "XGBoost": "STRESSED",
+      "LightGBM": "STRESSED",
+      "CatBoost": "STRESSED",
+      "VotingEnsemble": "STRESSED",
+      "StackingEnsemble": "STRESSED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.0012726124131364062,
+      "RELAXED": 0.00035501475285665924,
+      "STRESSED": 0.9983723525922928
+    },
+    "timestamp": "2026-04-11T14:42:58.098606",
+    "recommendation": "High stress detected. Take a break, practice deep breathing, or do a quick walk."
+  },
+  {
+    "prediction": "PROCRASTINATED",
+    "confidence": 0.9980296585464759,
+    "probabilities": {
+      "PROCRASTINATED": 0.9980296585464759,
+      "RELAXED": 0.000956148240243374,
+      "STRESSED": 0.001014193213280741
+    },
+    "model_votes": {
+      "XGBoost": "PROCRASTINATED",
+      "LightGBM": "PROCRASTINATED",
+      "CatBoost": "PROCRASTINATED",
+      "VotingEnsemble": "PROCRASTINATED",
+      "StackingEnsemble": "PROCRASTINATED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.9283641612936729,
+      "RELAXED": 0.02925916821686293,
+      "STRESSED": 0.04237667887136721
+    },
+    "timestamp": "2026-04-11T14:43:00.158396",
+    "recommendation": "Procrastination state detected. Break tasks into smaller steps. Start with 5 minutes."
+  },
+  {
+    "prediction": "PROCRASTINATED",
+    "confidence": 0.998867032182816,
+    "probabilities": {
+      "PROCRASTINATED": 0.998867032182816,
+      "RELAXED": 0.0005546663133831515,
+      "STRESSED": 0.0005783015038007446
+    },
+    "model_votes": {
+      "XGBoost": "PROCRASTINATED",
+      "LightGBM": "PROCRASTINATED",
+      "CatBoost": "PROCRASTINATED",
+      "VotingEnsemble": "PROCRASTINATED",
+      "StackingEnsemble": "PROCRASTINATED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.9756227711129656,
+      "RELAXED": 0.006884567972276584,
+      "STRESSED": 0.01749266084684886
+    },
+    "timestamp": "2026-04-11T14:43:04.248486",
+    "recommendation": "Procrastination state detected. Break tasks into smaller steps. Start with 5 minutes."
+  },
+  {
+    "prediction": "STRESSED",
+    "confidence": 0.9989165073772841,
+    "probabilities": {
+      "PROCRASTINATED": 0.0004520543101190561,
+      "RELAXED": 0.0006314383125968149,
+      "STRESSED": 0.9989165073772841
+    },
+    "model_votes": {
+      "XGBoost": "STRESSED",
+      "LightGBM": "STRESSED",
+      "CatBoost": "STRESSED",
+      "VotingEnsemble": "STRESSED",
+      "StackingEnsemble": "STRESSED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.0007620812222910361,
+      "RELAXED": 0.0002569324166270471,
+      "STRESSED": 0.9989809852430098
+    },
+    "timestamp": "2026-04-11T14:43:06.286781",
+    "recommendation": "High stress detected. Take a break, practice deep breathing, or do a quick walk."
+  },
+  {
+    "prediction": "PROCRASTINATED",
+    "confidence": 0.9884790935514295,
+    "probabilities": {
+      "PROCRASTINATED": 0.9884790935514295,
+      "RELAXED": 0.005120232302390355,
+      "STRESSED": 0.006400674146180273
+    },
+    "model_votes": {
+      "XGBoost": "PROCRASTINATED",
+      "LightGBM": "PROCRASTINATED",
+      "CatBoost": "STRESSED",
+      "VotingEnsemble": "PROCRASTINATED",
+      "StackingEnsemble": "PROCRASTINATED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.7772141598976726,
+      "RELAXED": 0.09350440237911478,
+      "STRESSED": 0.12928144944235495
+    },
+    "timestamp": "2026-04-11T14:43:08.357341",
+    "recommendation": "Procrastination state detected. Break tasks into smaller steps. Start with 5 minutes."
+  },
+  {
+    "prediction": "STRESSED",
+    "confidence": 0.9989128171277877,
+    "probabilities": {
+      "PROCRASTINATED": 0.0004539339736438394,
+      "RELAXED": 0.0006332488985685702,
+      "STRESSED": 0.9989128171277877
+    },
+    "model_votes": {
+      "XGBoost": "STRESSED",
+      "LightGBM": "STRESSED",
+      "CatBoost": "STRESSED",
+      "VotingEnsemble": "STRESSED",
+      "StackingEnsemble": "STRESSED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.000949514029864301,
+      "RELAXED": 0.00033134035451063814,
+      "STRESSED": 0.9987191567429896
+    },
+    "timestamp": "2026-04-11T14:43:10.434154",
+    "recommendation": "High stress detected. Take a break, practice deep breathing, or do a quick walk."
+  },
+  {
+    "prediction": "RELAXED",
+    "confidence": 0.9870558828889534,
+    "probabilities": {
+      "PROCRASTINATED": 0.010266836979912822,
+      "RELAXED": 0.9870558828889534,
+      "STRESSED": 0.002677280131133661
+    },
+    "model_votes": {
+      "XGBoost": "RELAXED",
+      "LightGBM": "RELAXED",
+      "CatBoost": "RELAXED",
+      "VotingEnsemble": "RELAXED",
+      "StackingEnsemble": "RELAXED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.2062464663431793,
+      "RELAXED": 0.7768856915386823,
+      "STRESSED": 0.016867846115064603
+    },
+    "timestamp": "2026-04-11T14:43:12.480807",
+    "recommendation": "Great state! Maintain this calm focus. Consider deep work tasks."
+  },
+  {
+    "prediction": "RELAXED",
+    "confidence": 0.9733768117563932,
+    "probabilities": {
+      "PROCRASTINATED": 0.0225862562140615,
+      "RELAXED": 0.9733768117563932,
+      "STRESSED": 0.004036932029545195
+    },
+    "model_votes": {
+      "XGBoost": "RELAXED",
+      "LightGBM": "RELAXED",
+      "CatBoost": "RELAXED",
+      "VotingEnsemble": "RELAXED",
+      "StackingEnsemble": "RELAXED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.24917853696225864,
+      "RELAXED": 0.7309193480621928,
+      "STRESSED": 0.019902117711308707
+    },
+    "timestamp": "2026-04-11T14:43:14.539489",
+    "recommendation": "Great state! Maintain this calm focus. Consider deep work tasks."
+  },
+  {
+    "prediction": "STRESSED",
+    "confidence": 0.9989141457260242,
+    "probabilities": {
+      "PROCRASTINATED": 0.00045326941383649883,
+      "RELAXED": 0.0006325848601392107,
+      "STRESSED": 0.9989141457260242
+    },
+    "model_votes": {
+      "XGBoost": "STRESSED",
+      "LightGBM": "STRESSED",
+      "CatBoost": "STRESSED",
+      "VotingEnsemble": "STRESSED",
+      "StackingEnsemble": "STRESSED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.0009118738131238124,
+      "RELAXED": 0.0003029793688055337,
+      "STRESSED": 0.9987851386786994
+    },
+    "timestamp": "2026-04-11T14:43:16.608016",
+    "recommendation": "High stress detected. Take a break, practice deep breathing, or do a quick walk."
+  },
+  {
+    "prediction": "PROCRASTINATED",
+    "confidence": 0.996847707701741,
+    "probabilities": {
+      "PROCRASTINATED": 0.996847707701741,
+      "RELAXED": 0.0014269643040466405,
+      "STRESSED": 0.0017253279942124583
+    },
+    "model_votes": {
+      "XGBoost": "PROCRASTINATED",
+      "LightGBM": "PROCRASTINATED",
+      "CatBoost": "PROCRASTINATED",
+      "VotingEnsemble": "PROCRASTINATED",
+      "StackingEnsemble": "PROCRASTINATED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.8881770305738251,
+      "RELAXED": 0.04086337319068436,
+      "STRESSED": 0.07095960810985322
+    },
+    "timestamp": "2026-04-11T14:43:18.659927",
+    "recommendation": "Procrastination state detected. Break tasks into smaller steps. Start with 5 minutes."
+  },
+  {
+    "prediction": "PROCRASTINATED",
+    "confidence": 0.9989182496675009,
+    "probabilities": {
+      "PROCRASTINATED": 0.9989182496675009,
+      "RELAXED": 0.0005309652860731227,
+      "STRESSED": 0.0005507850464260008
+    },
+    "model_votes": {
+      "XGBoost": "PROCRASTINATED",
+      "LightGBM": "PROCRASTINATED",
+      "CatBoost": "PROCRASTINATED",
+      "VotingEnsemble": "PROCRASTINATED",
+      "StackingEnsemble": "PROCRASTINATED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.9794464902502521,
+      "RELAXED": 0.005260450840553148,
+      "STRESSED": 0.015293064206091956
+    },
+    "timestamp": "2026-04-11T14:43:20.718089",
+    "recommendation": "Procrastination state detected. Break tasks into smaller steps. Start with 5 minutes."
+  },
+  {
+    "prediction": "RELAXED",
+    "confidence": 0.9895567379402143,
+    "probabilities": {
+      "PROCRASTINATED": 0.00808665849551559,
+      "RELAXED": 0.9895567379402143,
+      "STRESSED": 0.0023566035642702196
+    },
+    "model_votes": {
+      "XGBoost": "RELAXED",
+      "LightGBM": "RELAXED",
+      "CatBoost": "RELAXED",
+      "VotingEnsemble": "RELAXED",
+      "StackingEnsemble": "RELAXED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.19023448647622673,
+      "RELAXED": 0.794019113606487,
+      "STRESSED": 0.015746396550943172
+    },
+    "timestamp": "2026-04-11T14:43:22.778419",
+    "recommendation": "Great state! Maintain this calm focus. Consider deep work tasks."
+  },
+  {
+    "prediction": "RELAXED",
+    "confidence": 0.8170721829699712,
+    "probabilities": {
+      "PROCRASTINATED": 0.11202033254050744,
+      "RELAXED": 0.8170721829699712,
+      "STRESSED": 0.0709074844895213
+    },
+    "model_votes": {
+      "XGBoost": "RELAXED",
+      "LightGBM": "RELAXED",
+      "CatBoost": "RELAXED",
+      "VotingEnsemble": "RELAXED",
+      "StackingEnsemble": "RELAXED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.2445748395041921,
+      "RELAXED": 0.639432999614359,
+      "STRESSED": 0.11599215591439536
+    },
+    "timestamp": "2026-04-11T20:01:23.314262",
+    "recommendation": "Great state! Maintain this calm focus. Consider deep work tasks."
+  },
+  {
+    "prediction": "STRESSED",
+    "confidence": 0.8367337454269144,
+    "probabilities": {
+      "PROCRASTINATED": 0.0919937719698644,
+      "RELAXED": 0.0712724826032212,
+      "STRESSED": 0.8367337454269144
+    },
+    "model_votes": {
+      "XGBoost": "STRESSED",
+      "LightGBM": "STRESSED",
+      "CatBoost": "STRESSED",
+      "VotingEnsemble": "STRESSED",
+      "StackingEnsemble": "STRESSED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.18084081043021094,
+      "RELAXED": 0.06879027446155278,
+      "STRESSED": 0.7503689225588168
+    },
+    "timestamp": "2026-04-11T20:01:25.377328",
+    "recommendation": "High stress detected. Take a break, practice deep breathing, or do a quick walk."
+  },
+  {
+    "prediction": "RELAXED",
+    "confidence": 0.4585029189853096,
+    "probabilities": {
+      "PROCRASTINATED": 0.3023263128263214,
+      "RELAXED": 0.4585029189853096,
+      "STRESSED": 0.23917076818836902
+    },
+    "model_votes": {
+      "XGBoost": "PROCRASTINATED",
+      "LightGBM": "RELAXED",
+      "CatBoost": "RELAXED",
+      "VotingEnsemble": "RELAXED",
+      "StackingEnsemble": "RELAXED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.331733095315134,
+      "RELAXED": 0.4208908067763026,
+      "STRESSED": 0.24737609294150967
+    },
+    "timestamp": "2026-04-11T20:01:27.436184",
+    "recommendation": "You're relaxed but may need more engagement. Try a challenging task."
+  },
+  {
+    "prediction": "STRESSED",
+    "confidence": 0.8291716047319374,
+    "probabilities": {
+      "PROCRASTINATED": 0.09609636354166297,
+      "RELAXED": 0.0747320317263996,
+      "STRESSED": 0.8291716047319374
+    },
+    "model_votes": {
+      "XGBoost": "STRESSED",
+      "LightGBM": "STRESSED",
+      "CatBoost": "STRESSED",
+      "VotingEnsemble": "STRESSED",
+      "StackingEnsemble": "STRESSED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.189656914763485,
+      "RELAXED": 0.07035619807633807,
+      "STRESSED": 0.7399868797095963
+    },
+    "timestamp": "2026-04-11T20:01:31.523272",
+    "recommendation": "High stress detected. Take a break, practice deep breathing, or do a quick walk."
+  },
+  {
+    "prediction": "RELAXED",
+    "confidence": 0.815811562579574,
+    "probabilities": {
+      "PROCRASTINATED": 0.11460589769117904,
+      "RELAXED": 0.815811562579574,
+      "STRESSED": 0.06958253972924702
+    },
+    "model_votes": {
+      "XGBoost": "RELAXED",
+      "LightGBM": "RELAXED",
+      "CatBoost": "RELAXED",
+      "VotingEnsemble": "RELAXED",
+      "StackingEnsemble": "RELAXED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.2477676701961319,
+      "RELAXED": 0.6384213906338619,
+      "STRESSED": 0.11381093420295235
+    },
+    "timestamp": "2026-04-11T20:01:33.578866",
+    "recommendation": "Great state! Maintain this calm focus. Consider deep work tasks."
+  },
+  {
+    "prediction": "RELAXED",
+    "confidence": 0.8148447275032099,
+    "probabilities": {
+      "PROCRASTINATED": 0.11449949975730872,
+      "RELAXED": 0.8148447275032099,
+      "STRESSED": 0.07065577273948125
+    },
+    "model_votes": {
+      "XGBoost": "RELAXED",
+      "LightGBM": "RELAXED",
+      "CatBoost": "RELAXED",
+      "VotingEnsemble": "RELAXED",
+      "StackingEnsemble": "RELAXED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.24685586553293004,
+      "RELAXED": 0.639407232631875,
+      "STRESSED": 0.11373690680224872
+    },
+    "timestamp": "2026-04-11T20:01:35.629909",
+    "recommendation": "Great state! Maintain this calm focus. Consider deep work tasks."
+  },
+  {
+    "prediction": "RELAXED",
+    "confidence": 0.8246753124516856,
+    "probabilities": {
+      "PROCRASTINATED": 0.10882117602513774,
+      "RELAXED": 0.8246753124516856,
+      "STRESSED": 0.06650351152317657
+    },
+    "model_votes": {
+      "XGBoost": "RELAXED",
+      "LightGBM": "RELAXED",
+      "CatBoost": "RELAXED",
+      "VotingEnsemble": "RELAXED",
+      "StackingEnsemble": "RELAXED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.24392051043593752,
+      "RELAXED": 0.6477694279561852,
+      "STRESSED": 0.10831006905845798
+    },
+    "timestamp": "2026-04-11T20:01:37.689877",
+    "recommendation": "Great state! Maintain this calm focus. Consider deep work tasks."
+  },
+  {
+    "prediction": "RELAXED",
+    "confidence": 0.8142277444833695,
+    "probabilities": {
+      "PROCRASTINATED": 0.11417348022598733,
+      "RELAXED": 0.8142277444833695,
+      "STRESSED": 0.07159877529064321
+    },
+    "model_votes": {
+      "XGBoost": "RELAXED",
+      "LightGBM": "RELAXED",
+      "CatBoost": "RELAXED",
+      "VotingEnsemble": "RELAXED",
+      "StackingEnsemble": "RELAXED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.24689292124640594,
+      "RELAXED": 0.6339274412346083,
+      "STRESSED": 0.11917964248603945
+    },
+    "timestamp": "2026-04-11T20:01:39.756543",
+    "recommendation": "Great state! Maintain this calm focus. Consider deep work tasks."
+  },
+  {
+    "prediction": "RELAXED",
+    "confidence": 0.8153730194057672,
+    "probabilities": {
+      "PROCRASTINATED": 0.11424183156183694,
+      "RELAXED": 0.8153730194057672,
+      "STRESSED": 0.07038514903239572
+    },
+    "model_votes": {
+      "XGBoost": "RELAXED",
+      "LightGBM": "RELAXED",
+      "CatBoost": "RELAXED",
+      "VotingEnsemble": "RELAXED",
+      "StackingEnsemble": "RELAXED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.2491809788564039,
+      "RELAXED": 0.6332611439716657,
+      "STRESSED": 0.11755787717193043
+    },
+    "timestamp": "2026-04-11T20:01:41.814750",
+    "recommendation": "Great state! Maintain this calm focus. Consider deep work tasks."
+  },
+  {
+    "prediction": "RELAXED",
+    "confidence": 0.3939643509685113,
+    "probabilities": {
+      "PROCRASTINATED": 0.33901937875635857,
+      "RELAXED": 0.3939643509685113,
+      "STRESSED": 0.2670162702751302
+    },
+    "model_votes": {
+      "XGBoost": "PROCRASTINATED",
+      "LightGBM": "RELAXED",
+      "CatBoost": "PROCRASTINATED",
+      "VotingEnsemble": "RELAXED",
+      "StackingEnsemble": "RELAXED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.34989649718012156,
+      "RELAXED": 0.3861363737903798,
+      "STRESSED": 0.26396714393065973
+    },
+    "timestamp": "2026-04-11T20:01:43.868757",
+    "recommendation": "You're relaxed but may need more engagement. Try a challenging task."
+  },
+  {
+    "prediction": "RELAXED",
+    "confidence": 0.808610099005362,
+    "probabilities": {
+      "PROCRASTINATED": 0.11824888786012348,
+      "RELAXED": 0.808610099005362,
+      "STRESSED": 0.07314101313451463
+    },
+    "model_votes": {
+      "XGBoost": "RELAXED",
+      "LightGBM": "RELAXED",
+      "CatBoost": "RELAXED",
+      "VotingEnsemble": "RELAXED",
+      "StackingEnsemble": "RELAXED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.251333870637874,
+      "RELAXED": 0.6270387779967338,
+      "STRESSED": 0.1216273513653922
+    },
+    "timestamp": "2026-04-11T20:01:45.927543",
+    "recommendation": "Great state! Maintain this calm focus. Consider deep work tasks."
+  },
+  {
+    "prediction": "STRESSED",
+    "confidence": 0.8318944189872387,
+    "probabilities": {
+      "PROCRASTINATED": 0.09484181085180773,
+      "RELAXED": 0.07326377016095353,
+      "STRESSED": 0.8318944189872387
+    },
+    "model_votes": {
+      "XGBoost": "STRESSED",
+      "LightGBM": "STRESSED",
+      "CatBoost": "STRESSED",
+      "VotingEnsemble": "STRESSED",
+      "StackingEnsemble": "STRESSED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.18606490906007248,
+      "RELAXED": 0.07005291037134147,
+      "STRESSED": 0.743882197953274
+    },
+    "timestamp": "2026-04-11T20:01:47.968981",
+    "recommendation": "High stress detected. Take a break, practice deep breathing, or do a quick walk."
+  },
+  {
+    "prediction": "RELAXED",
+    "confidence": 0.821330457977657,
+    "probabilities": {
+      "PROCRASTINATED": 0.10919412589092316,
+      "RELAXED": 0.821330457977657,
+      "STRESSED": 0.06947541613141969
+    },
+    "model_votes": {
+      "XGBoost": "RELAXED",
+      "LightGBM": "RELAXED",
+      "CatBoost": "RELAXED",
+      "VotingEnsemble": "RELAXED",
+      "StackingEnsemble": "RELAXED"
+    },
+    "soft_voting_probs": {
+      "PROCRASTINATED": 0.24047372283326562,
+      "RELAXED": 0.6460105732366873,
+      "STRESSED": 0.11351570144652019
+    },
+    "timestamp": "2026-04-11T20:01:50.013333",
+    "recommendation": "Great state! Maintain this calm focus. Consider deep work tasks."
+  }
+]
