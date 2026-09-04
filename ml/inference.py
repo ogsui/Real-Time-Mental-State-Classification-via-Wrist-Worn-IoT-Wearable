@@ -10,9 +10,13 @@ from pathlib import Path
 from typing import Dict, List, Any, Optional
 import warnings
 
-# Import new modules
-from uncertainty import UncertaintyEstimator, get_confidence_tier
-from calibration import PersonCalibrator
+# Import modules safely
+try:
+    from ml.uncertainty import UncertaintyEstimator, get_confidence_tier
+    from ml.calibration import PersonCalibrator
+except ImportError:
+    from uncertainty import UncertaintyEstimator, get_confidence_tier
+    from calibration import PersonCalibrator
 
 warnings.filterwarnings('ignore')
 
@@ -20,8 +24,9 @@ warnings.filterwarnings('ignore')
 # CONFIGURATION
 # ============================================================
 
-MODEL_DIR = Path(r"C:\Users\lenovo\Desktop\NeuroPulse\ml\saved_models")
-PROFILES_DIR = Path(r"C:\Users\lenovo\Desktop\NeuroPulse\ml\data\profiles")
+BASE_DIR = Path(__file__).resolve().parent.parent
+MODEL_DIR = BASE_DIR / "ml" / "saved_models"
+PROFILES_DIR = BASE_DIR / "ml" / "data" / "profiles"
 
 FEATURE_COLS = [
     "BPM", "Heart Raw", "Acc Mag (g)", "Idle Sec", "SDNN (ms)", "RMSSD (ms)",
@@ -75,27 +80,39 @@ class NeuroPulseInference:
 
     def _prepare_input(self, sensor_data: Dict[str, Any], user_id: Optional[str] = None) -> np.ndarray:
         """Convert sensor dictionary to scaled feature array."""
-        # 1. Person-specific normalization (if profile exists)
-        if user_id:
-            sensor_data = self.calibrator.normalize_features(user_id, sensor_data)
-            
-        # 2. Extract features
+        # 1. Extract raw features
         features = []
         for col in FEATURE_COLS:
-            # Map frontend names to feature names if necessary
-            mapped_col = col.replace(" (°/s)", " (deg/s)")
-            val = sensor_data.get(mapped_col) or sensor_data.get(col)
+            # Flexible feature matching (handles space/underscore, symbols like (%), (°/s), /)
+            val = sensor_data.get(col)
+            if val is None:
+                # Try replacing units/symbols
+                alt_key = col.replace(" (°/s)", " (deg/s)")
+                val = sensor_data.get(alt_key)
+            if val is None:
+                # Standardize to alphanumeric
+                def clean(s):
+                    return "".join(c for c in s if c.isalnum()).lower()
+                clean_col = clean(col)
+                for k, v in sensor_data.items():
+                    if clean(k) == clean_col:
+                        val = v
+                        break
             if val is not None:
                 features.append(float(val))
             else:
-                # Try underscore format
-                val = sensor_data.get(col.replace(" ", "_").replace("(", "").replace(")", "").replace("/", "_"))
-                if val is not None:
-                    features.append(float(val))
-                else:
-                    raise ValueError(f"Missing required feature: {col}")
-                    
-        # 3. Global scaling
+                raise ValueError(f"Missing required feature: {col}")
+
+        # Construct raw dict for calibrator
+        raw_dict = dict(zip(FEATURE_COLS, features))
+
+        # 2. Person-specific normalization (if profile exists)
+        if user_id and user_id in self.calibrator.profiles:
+            norm_dict = self.calibrator.normalize_features(user_id, raw_dict)
+            norm_features = [norm_dict[col] for col in FEATURE_COLS]
+            return np.array(norm_features).reshape(1, -1)
+
+        # 3. Global scaling for uncalibrated input
         X = np.array(features).reshape(1, -1)
         X_scaled = self.scaler.transform(X)
         return X_scaled

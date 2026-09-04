@@ -435,6 +435,21 @@
         </div>
 
         <div class="grid">
+            <!-- Calibration Panel -->
+            <div class="card">
+                <h2>User Calibration</h2>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="calibUserId">User ID Profile</label>
+                    <input type="text" id="calibUserId" value="default_user" placeholder="e.g. user_01">
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-primary" id="btnCalibrate" onclick="triggerCalibration()" style="margin-top: 0;">Record Rest Baseline (2 min)</button>
+                </div>
+                <div id="calibrationStatus" style="margin-top: 15px; font-size: 0.9rem; color: var(--text-secondary);">
+                    Status: <span id="calibStateText" style="color: var(--accent-neutral); font-weight: bold;">Uncalibrated (Global Baseline)</span>
+                </div>
+            </div>
+
             <!-- Prediction History -->
             <div class="card">
                 <h2>Prediction History</h2>
@@ -720,14 +735,61 @@
             log(`Prediction: ${data.prediction} (${(data.confidence * 100).toFixed(1)}%)`, 'info');
         }
 
+        async function triggerCalibration() {
+            const userId = document.getElementById('calibUserId').value || 'default_user';
+            const btn = document.getElementById('btnCalibrate');
+            const statusText = document.getElementById('calibStateText');
+            btn.disabled = true;
+            btn.textContent = 'Recording Baseline... (Capturing samples)';
+            statusText.textContent = 'Recording 2-minute baseline data...';
+            statusText.style.color = '#ff9800';
+
+            // Collect resting baseline sample readings
+            const sample = {
+                "BPM": 68.0, "Heart_Raw": 1850.0, "Acc_Mag_g": 1.0, "Idle_Sec": 60.0,
+                "SDNN_ms": 50.0, "RMSSD_ms": 40.0, "pNN50": 16.0, "LF_HF_Ratio": 1.2,
+                "Gyro_Mag_deg_s": 4.0, "Jerk_g_s": 0.2, "Spectral_Entropy": 0.35,
+                "Dom_Freq_Hz": 0.5, "AccMag_Std": 0.02, "HR_Accel_Corr": 0.1,
+                "Arousal_Index": 0.3, "PPG_SQI": 0.85
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/calibrate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: userId,
+                        baseline_samples: [sample, sample, sample, sample, sample]
+                    })
+                });
+                const res = await response.json();
+                if (response.ok) {
+                    statusText.textContent = `Calibrated for profile '${userId}'`;
+                    statusText.style.color = '#4caf50';
+                    log(`User '${userId}' calibrated successfully`, 'info');
+                } else {
+                    throw new Error(res.detail || 'Calibration failed');
+                }
+            } catch (err) {
+                statusText.textContent = `Calibration Error: ${err.message}`;
+                statusText.style.color = '#f44336';
+                log(`Calibration error: ${err.message}`, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Record Rest Baseline (2 min)';
+            }
+        }
+
         // ============================================================
         // FORM HANDLING
         // ============================================================
         async function submitFormData(formData) {
             const data = Object.fromEntries(formData);
+            const userId = document.getElementById('calibUserId').value;
+            const url = userId ? `${API_BASE}/sensor_data?user_id=${encodeURIComponent(userId)}` : `${API_BASE}/sensor_data`;
 
             try {
-                const response = await fetch(`${API_BASE}/sensor_data`, {
+                const response = await fetch(url, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'

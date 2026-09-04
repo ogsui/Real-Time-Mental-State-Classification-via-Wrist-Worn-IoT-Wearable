@@ -65,7 +65,7 @@ The synthetic dataset generator simulates:
 ### 1. Install Dependencies
 
 ```bash
-cd C:\Users\location
+cd C:\Users\lenovo\Desktop\NeuroPulse
 pip install -r requirements.txt
 ```
 

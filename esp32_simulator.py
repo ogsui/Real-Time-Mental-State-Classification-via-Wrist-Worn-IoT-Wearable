@@ -221,11 +221,10 @@ def main():
     for _ in range(4):
         time.sleep(0.3)
         print(".", end="", flush=True)
-    print()
-    print("[WIFI] Connected")
-    print("192.168.1.107")
-    print("[SYSTEM] Ready")
-    print()
+    print(flush=True)
+    print("[WIFI] Connected", flush=True)
+    print("192.168.1.107", flush=True)
+    print("[SYSTEM] Ready\n", flush=True)
 
     gen = BiosignalGenerator()
     gpio = GPIOController()
@@ -243,13 +242,13 @@ def main():
             t += 0.01
 
             ts = datetime.now().strftime('%H:%M:%S')
-            print(f"ACC: {data['Acc_Mag_g']:.2f} | GYRO: {data['Gyro_Mag_deg_s']:.2f} | PULSE: {int(data['Heart_Raw'])}")
+            print(f"ACC: {data['Acc_Mag_g']:.2f} | GYRO: {data['Gyro_Mag_deg_s']:.2f} | PULSE: {int(data['Heart_Raw'])}", flush=True)
 
             try:
                 resp = requests.post(BACKEND_URL, json=data, timeout=5)
                 if resp.status_code == 200:
                     if not connected:
-                        print(f"[{ts}] Backend connected")
+                        print(f"[{ts}] Backend connected", flush=True)
                         connected = True
                     result = resp.json()
                     pred = result.get("prediction", "UNKNOWN")
@@ -257,19 +256,19 @@ def main():
                     gpio.feedback(pred)
                     led = gpio.led_name()
                     vib = "ON" if gpio.vibrating else "OFF"
-                    print(f"[{ts}] {pred} ({conf:.1f}%) | LED: {led} | VIB: {vib}")
+                    print(f"[{ts}] {pred} ({conf:.1f}%) | LED: {led} | VIB: {vib}", flush=True)
                 else:
-                    print(f"[{ts}] HTTP {resp.status_code}")
+                    print(f"[{ts}] HTTP {resp.status_code}", flush=True)
                     connected = False
 
             except requests.exceptions.ConnectionError:
                 if connected:
-                    print(f"[{ts}] Connection lost")
+                    print(f"[{ts}] Connection lost", flush=True)
                 connected = False
                 gpio.set_led(50, 0, 0)
 
             except Exception as e:
-                print(f"[{ts}] Error: {e}")
+                print(f"[{ts}] Error: {e}", flush=True)
 
             gpio.update()
             elapsed = time.time() - start

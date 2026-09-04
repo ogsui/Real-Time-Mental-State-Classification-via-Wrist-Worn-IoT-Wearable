@@ -72,12 +72,12 @@ def test_api():
     print("NEUROPULSE BACKEND API TEST")
     print("=" * 60)
 
-    # Test 1: Root endpoint
+    # Test 1: Root endpoint (serves dashboard HTML)
     print("\n[TEST 1] GET /")
     try:
         response = requests.get(f"{BASE_URL}/")
         print(f"  Status: {response.status_code}")
-        print(f"  Response: {response.json()}")
+        print(f"  Content-Type: {response.headers.get('content-type')}")
     except Exception as e:
         print(f"  ERROR: {e}")
         print("  >> Make sure backend is running: python backend\\main.py")
@@ -135,6 +135,21 @@ def test_api():
             print(f"  [{i+1}] {result['prediction']} ({result['confidence']:.1%})")
         except Exception as e:
             print(f"  [{i+1}] ERROR: {e}")
+
+    # Test 6: Calibration endpoints
+    print("\n[TEST 6] POST /calibrate & GET /profile/test_user")
+    calib_payload = {
+        "user_id": "test_user_demo",
+        "baseline_samples": [PROFILES["relaxed"] for _ in range(5)]
+    }
+    try:
+        response = requests.post(f"{BASE_URL}/calibrate", json=calib_payload)
+        print(f"  Calibrate response: {response.json()['status']}")
+        prof_resp = requests.get(f"{BASE_URL}/profile/test_user_demo")
+        print(f"  Profile loaded for: {prof_resp.json()['user_id']}")
+    except Exception as e:
+        print(f"  ERROR: {e}")
+        return False
 
     print("\n" + "=" * 60)
     print("ALL TESTS COMPLETED!")

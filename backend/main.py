@@ -62,6 +62,10 @@ class SensorData(BaseModel):
     Arousal_Index: float
     PPG_SQI: float
 
+class CalibrationRequest(BaseModel):
+    user_id: str
+    baseline_samples: List[SensorData]
+
 # ============================================================
 # GLOBAL STATE
 # ============================================================
@@ -153,12 +157,12 @@ async def serve_dashboard():
     return FileResponse(DASHBOARD_FILE)
 
 @app.post("/sensor_data", tags=["Prediction"])
-async def submit_sensor_data(data: SensorData):
+async def submit_sensor_data(data: SensorData, user_id: Optional[str] = None):
     """Accept sensor data from ESP32 and return mental state prediction."""
-    sensor_dict = data.dict()
+    sensor_dict = data.model_dump()
 
     try:
-        result = predict(sensor_dict)
+        result = predict(sensor_dict, user_id=user_id)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -177,6 +181,33 @@ async def submit_sensor_data(data: SensorData):
     })
 
     return result
+
+@app.post("/calibrate", tags=["Calibration"])
+async def calibrate_user(request: CalibrationRequest):
+    """Calibrate user resting baseline profile."""
+    engine = get_inference_engine()
+    if not engine.calibrator:
+        raise HTTPException(status_code=500, detail="Person Calibrator is not initialized.")
+    
+    samples = [sample.model_dump() for sample in request.baseline_samples]
+    try:
+        profile = engine.calibrator.calibrate(request.user_id, samples)
+        return {
+            "status": "success",
+            "message": f"User {request.user_id} calibrated successfully with {len(samples)} baseline samples.",
+            "profile": profile
+        }
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+@app.get("/profile/{user_id}", tags=["Calibration"])
+async def get_user_profile(user_id: str):
+    """Retrieve personal baseline profile for a user."""
+    engine = get_inference_engine()
+    profile = engine.calibrator.get_profile(user_id) if engine.calibrator else None
+    if not profile:
+        raise HTTPException(status_code=404, detail=f"No profile found for user: {user_id}")
+    return profile
 
 @app.get("/latest", tags=["Data"])
 async def get_latest():

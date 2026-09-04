@@ -34,8 +34,9 @@ optuna.logging.set_verbosity(optuna.logging.WARNING)
 # CONFIGURATION
 # ============================================================
 
-DATASET_PATH = r"C:\Users\lenovo\Desktop\NeuroPulse\Wearable_ML_Dataset.xlsx"
-SAVE_DIR = r"C:\Users\lenovo\Desktop\NeuroPulse\ml\saved_models"
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATASET_PATH = BASE_DIR / "Wearable_ML_Dataset.xlsx"
+SAVE_DIR = BASE_DIR / "ml" / "saved_models"
 
 FEATURE_COLS = [
     "BPM", "Heart Raw", "Acc Mag (g)", "Idle Sec", "SDNN (ms)", "RMSSD (ms)",
