@@ -10,7 +10,7 @@ Real-time mental state classification using wearable IoT sensors, featuring pers
 
 ```
 ┌─────────────┐     ┌──────────────┐     ┌─────────────┐     ┌─────────────┐
-│   ESP32     │────▶│  FastAPI     │────▶│  ML Models  │────▶│  Dashboard  │
+│   ESP32     │────▶│  FastAPI     │───▶│  ML Models  │───▶│  Dashboard  │
 │  Sensors    │     │  Backend     │     │  Inference  │     │  (Web UI)   │
 └─────────────┘     └──────────────┘     └─────────────┘     └─────────────┘
      │                    │                    │                    │
