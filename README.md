@@ -276,4 +276,4 @@ The project includes two datasets for ML training:
 
 ## License
 
-MIT License - See LICENSE file for details.
+Apache-2.0 license - See LICENSE file for details.
